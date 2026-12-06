@@ -26,6 +26,7 @@ copy and every result inside the organisation's own installation.
 
 | | What it is for |
 | --- | --- |
+| **Core** | Settings of the installation: sign-in, people and permissions, audit, mail, the modules installed |
 | **Quality Data** | Data quality: rules, cuts that measure the data, indicators and remediation queues |
 | **Orchestrator** | Schedules and tracks the platform's jobs, with its own web for flows and runs; its job runners send them to Trino |
 | **Analytics** | Dashboards of the indicators, with Apache Superset |
@@ -33,8 +34,10 @@ copy and every result inside the organisation's own installation.
 | **Monitoring** (coming) | Logs and metrics of every machine, and alerts, with Grafana, Loki, Mimir and Alloy |
 | **User guide** | Served inside every installation and published openly |
 
-Every application signs people in through the core and shows in its apps
-menu to whoever holds its permission.
+Every module requires the core: it signs people in through it, asks it what
+each person may do, records in its audit trail, and shows in its apps menu
+to whoever holds its permission. Modules share no code; they meet only
+through the core's APIs at run time, so each one changes on its own.
 
 ## Repositories
 
@@ -43,7 +46,8 @@ topics carry its purpose.
 
 | Repository | What it holds |
 | --- | --- |
-| [core](https://github.com/government-data/core) | The platform's core and the Quality Data application |
+| [core](https://github.com/government-data/core) | The platform's core: sign-in, permissions, audit, mail, the lake's access and the installed modules |
+| [quality-data](https://github.com/government-data/quality-data) | The Quality Data module: catalog, rules, cuts, campaigns to advisors |
 | [sdk](https://github.com/government-data/sdk) | Installs, configures and updates an installation and its modules from signed versions |
 | [orchestrator](https://github.com/government-data/orchestrator) | Schedules and runs the platform's jobs through engine modules, Trino first |
 | [trino](https://github.com/government-data/trino) | The SQL query module on Trino |
