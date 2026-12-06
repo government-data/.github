@@ -47,7 +47,7 @@ topics carry its purpose.
 | Repository | What it holds |
 | --- | --- |
 | [core](https://github.com/government-data/core) | The platform's core: sign-in, permissions, audit, mail, the lake's access and the installed modules |
-| [quality](https://github.com/government-data/quality) | The Quality Data module: catalog, rules, cuts, campaigns to advisors |
+| [quality-data](https://github.com/government-data/quality-data) | The Quality Data module: catalog, rules, cuts, campaigns to advisors |
 | [sdk](https://github.com/government-data/sdk) | Installs, configures and updates an installation and its modules from signed versions |
 | [orchestrator](https://github.com/government-data/orchestrator) | Schedules and runs the platform's jobs through engine modules, Trino first |
 | [trino](https://github.com/government-data/trino) | The SQL query module on Trino |
